@@ -13,3 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo never
+  test-shard:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2]
+    name: test (${{ matrix.shard }}/2)
+    steps:
+      - run: echo shard ${{ matrix.shard }}
